@@ -1,0 +1,62 @@
+[
+  {
+    "title": "The White Tiger",
+    "author": "Aravind Adiga",
+    "genre": "Fiction",
+    "year_published": 2008
+  },
+  {
+    "title": "Atomic Habits",
+    "author": "James Clear",
+    "genre": "Self-Help",
+    "year_published": 2018
+  },
+  {
+    "title": "Project Hail Mary",
+    "author": "Andy Weir",
+    "genre": "Science Fiction",
+    "year_published": 2021
+  },
+  {
+    "title": "The God of Small Things",
+    "author": "Arundhati Roy",
+    "genre": "Novel",
+    "year_published": 1997
+  },
+  {
+    "title": "The Psychology of Money",
+    "author": "Morgan Housel",
+    "genre": "Finance",
+    "year_published": 2020
+  },
+  {
+    "title": "Dune",
+    "author": "Frank Herbert",
+    "genre": "Science Fiction",
+    "year_published": 1965
+  },
+  {
+    "title": "Midnight's Children",
+    "author": "Salman Rushdie",
+    "genre": "Magic Realism",
+    "year_published": 1981
+  },
+  {
+    "title": "The Silent Patient",
+    "author": "Alex Michaelides",
+    "genre": "Thriller",
+    "year_published": 2019
+  },
+  {
+    "title": "Sapiens",
+    "author": "Yuval Noah Harari",
+    "genre": "Non-Fiction",
+    "year_published": 2011
+  },
+  {
+    "title": "Think and Grow Rich",
+    "author": "Napoleon Hill",
+    "genre": "Success",
+    "year_published": 1937
+  }
+]
