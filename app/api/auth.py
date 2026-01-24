@@ -4,13 +4,14 @@ from sqlalchemy import select
 
 from app.db.base import get_db
 from app.db import models
-from app.db.schemas import UserCreate, UserRead
+from app.db.schemas import UserLogin, UserRead, UserCreateWithRole
 from app.core.security import hash_password, verify_password, create_access_token
+from enum import Enum
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
 @router.post("/register", response_model=UserRead)
-async def register(user: UserCreate, db: AsyncSession = Depends(get_db)):
+async def register(user: UserCreateWithRole, db: AsyncSession = Depends(get_db)):
     # Check if user exists
     result = await db.execute(
         select(models.User).where(models.User.username == user.username)
@@ -24,7 +25,7 @@ async def register(user: UserCreate, db: AsyncSession = Depends(get_db)):
     db_user = models.User(
         username=user.username,
         hashed_password=hash_password(user.password),
-        role="user",
+        role=user.role.value if isinstance(user.role, Enum) else str(user.role),
     )
 
     db.add(db_user)
@@ -35,7 +36,7 @@ async def register(user: UserCreate, db: AsyncSession = Depends(get_db)):
 
 
 @router.post("/login")
-async def login(user: UserCreate, db: AsyncSession = Depends(get_db)):
+async def login(user: UserLogin, db: AsyncSession = Depends(get_db)):
     result = await db.execute(
         select(models.User).where(models.User.username == user.username)
     )

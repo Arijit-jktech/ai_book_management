@@ -15,7 +15,7 @@ class Settings:
 
     # Groq LLM settings
     GROQ_API_KEY = os.getenv("GROQ_API_KEY")
-    GROQ_MODEL = os.getenv("GROQ_MODEL", "llama3-8b-8192")
+    GROQ_MODEL = os.getenv("GROQ_MODEL", "llama-3.1-8b-instant")
 
     REDIS_URL = os.getenv("REDIS_URL", "redis://redis:6379/0")
 

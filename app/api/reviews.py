@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, status, Response
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
 
@@ -16,6 +16,7 @@ async def add_review(
     review: ReviewCreate,
     db: AsyncSession = Depends(get_db),
     current_user=Depends(get_current_user),
+    response: Response = None,
 ):
     # Check book exists
     result = await db.execute(
@@ -26,7 +27,26 @@ async def add_review(
     if not book:
         raise HTTPException(status_code=404, detail="Book not found")
 
-    # Create review
+    # Check if user already reviewed the book; if so, update it
+    result = await db.execute(
+        select(models.Review).where(
+            models.Review.book_id == book_id,
+            models.Review.user_id == current_user.id,
+        )
+    )
+    db_review = result.scalar_one_or_none()
+
+    if db_review:
+        db_review.review_text = review.review_text
+        db_review.rating = review.rating
+        db.add(db_review)
+        await db.commit()
+        await db.refresh(db_review)
+        if response is not None:
+            response.status_code = status.HTTP_200_OK
+        return db_review
+
+    # Create new review
     db_review = models.Review(
         book_id=book_id,
         user_id=current_user.id,

@@ -1,11 +1,21 @@
 from typing import Optional, List
 from pydantic import BaseModel, Field
-
+from enum import Enum
 # -------------------
 # User Schemas
 # -------------------
 
-class UserCreate(BaseModel):
+class RoleEnum(str, Enum):
+    user = "user"
+    admin = "admin"
+
+
+class UserCreateWithRole(BaseModel):
+    username: str = Field(...)
+    password: str = Field(...)
+    role: RoleEnum = Field(default=RoleEnum.user)
+
+class UserLogin(BaseModel):
     username: str = Field(..., min_length=3, max_length=100)
     password: str = Field(..., min_length=6)
 
@@ -34,7 +44,11 @@ class BookCreate(BookBase):
     pass
 
 
-class BookUpdate(BookBase):
+class BookUpdate(BaseModel):
+    title: Optional[str] = None
+    author: Optional[str] = None
+    genre: Optional[str] = None
+    year_published: Optional[int] = None
     summary: Optional[str] = None
 
 

@@ -9,7 +9,7 @@ from app.db import models
 from app.api.auth import router as auth_router
 from app.api.books import router as books_router
 from app.api.reviews import router as reviews_router
-from app.api.llm import router as llm_router
+from app.api.summary import router as llm_router
 from app.api.recommendations import router as recommendations_router
 
 @asynccontextmanager
