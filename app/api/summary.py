@@ -34,7 +34,7 @@ async def generate_summary(
     book = result.scalar_one_or_none()
     if not book:
         raise HTTPException(status_code=404, detail="Book not found")
-    prompt = f"Generate a concise summary in 5-6 lines for the book titled '{book.title}' authored by '{book.author}'."
+    prompt = f"Generate a concise summary in 5-6 lines for the book titled '{book.title}' authored by '{book.author}' and do not use the word like Here's a concise summary of."
     try:
         summary = await get_llm_service().generate_summary(prompt)
         return {"book_id": book.id, "title": book.title, "summary": summary}
