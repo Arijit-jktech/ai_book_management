@@ -2,7 +2,7 @@ import json
 from unittest import result
 from fastapi import APIRouter, Depends
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import select
+from sqlalchemy import select,func
 
 from app.db.base import get_db
 from app.db import models
@@ -35,7 +35,7 @@ async def get_recommendations(
         }
     
     # Check if any books exist in the database before proceeding
-    book_count = await db.scalar(select(models.Book).count())
+    book_count = await db.scalar(select(func.count()).select_from(models.Book))
     if not book_count:
         return {"recommendations": [], "message": "No books available in the database."}
     
