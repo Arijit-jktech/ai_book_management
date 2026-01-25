@@ -62,7 +62,7 @@ async def upsert_embedding_for_book(book_id: int, db: AsyncSession):
     }
 
     # Use book_id as UUID so updates overwrite
-    client.data_object.create(
+    client.data_object.replace(
         data_object=data_object,
         class_name="BookEmbedding",
         uuid=book_uuid(book.id),
