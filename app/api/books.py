@@ -3,6 +3,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
 from app.vector.upsert import upsert_embedding_for_book
 from app.vector.delete import delete_embedding_for_book
+from typing import List
 
 from app.db.base import get_db
 from app.db import models
@@ -12,9 +13,9 @@ from app.api.deps import get_current_user
 router = APIRouter(prefix="/books", tags=["books"])
 
 # add new book only -admin users
-@router.post("", response_model=BookRead, status_code=status.HTTP_201_CREATED)
-async def create_book(
-    book: BookCreate,
+@router.post("", response_model=List[BookRead], status_code=status.HTTP_201_CREATED)
+async def create_books(
+    books: List[BookCreate],
     db: AsyncSession = Depends(get_db),
     current_user=Depends(get_current_user),
 ):
@@ -25,30 +26,43 @@ async def create_book(
             detail="Only admin users can add books",
         )
 
-    # Check if a book with the same title already exists
-    result = await db.execute(
-        select(models.Book).where(models.Book.title == book.title)
-    )
-    existing_book = result.scalar_one_or_none()
-    if existing_book:
+    created_books = []
+    titles = [book.title for book in books]
+    # Check for duplicate titles in the request
+    if len(set(titles)) != len(titles):
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Book with this title already exists",
+            detail="Duplicate book titles in request.",
         )
 
-    db_book = models.Book(
-        title=book.title,
-        author=book.author,
-        genre=book.genre,
-        year_published=book.year_published,
-    )
+    # Check if any of the books already exist in the DB
+    result = await db.execute(select(models.Book.title).where(models.Book.title.in_(titles)))
+    existing_titles = set(result.scalars().all())
+    if existing_titles:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=f"Books with these titles already exist: {', '.join(existing_titles)}",
+        )
 
-    db.add(db_book)
+    db_books = []
+    for book in books:
+        db_book = models.Book(
+            title=book.title,
+            author=book.author,
+            genre=book.genre,
+            year_published=book.year_published,
+        )
+        db.add(db_book)
+        db_books.append(db_book)
+
     await db.commit()
-    await db.refresh(db_book)
-    await upsert_embedding_for_book(db_book.id, db)
+    # Refresh and upsert embeddings
+    for db_book in db_books:
+        await db.refresh(db_book)
+        await upsert_embedding_for_book(db_book.id, db)
+        created_books.append(db_book)
 
-    return db_book
+    return created_books
 
 # Get all books
 @router.get("", response_model=list[BookRead], status_code=status.HTTP_200_OK)

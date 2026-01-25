@@ -4,69 +4,86 @@
     "author": "Aravind Adiga",
     "genre": "Fiction",
     "year_published": 2008,
-    "summary": "A darkly comic, brutal rise-from-rags story of Balram Halwai's journey from impoverished village servant to entrepreneurial killer, exposing corruption, class oppression, and India's contradictions through sharp satire and moral ambiguity."
   },
   {
     "title": "Atomic Habits",
     "author": "James Clear",
     "genre": "Self-Help",
     "year_published": 2018,
-    "summary": "Practical, behavior-focused guide offering tiny changes that compound into remarkable personal transformation, teaching habit formation, breaking bad patterns, environment design, and systems thinking to achieve lasting success over time consistently"
   },
   {
     "title": "Project Hail Mary",
     "author": "Andy Weir",
     "genre": "Science Fiction",
     "year_published": 2021,
-    "summary": "A lone astronaut awakens with amnesia aboard a desperate mission to save Earth, forging unlikely alliances, applying scientific ingenuity, and confronting existential danger with humor, courage, and resourceful problem-solving resilience"
   },
   {
     "title": "The God of Small Things",
     "author": "Arundhati Roy",
     "genre": "Novel",
     "year_published": 1997,
-    "summary": "A lyrical, haunting exploration of family tragedy, forbidden love, and social taboos in Kerala; interweaving childhood memories, political turmoil, and memory's persistence to reveal heartache and societal critique and longing"
   },
   {
     "title": "The Psychology of Money",
     "author": "Morgan Housel",
     "genre": "Finance",
     "year_published": 2020,
-    "summary": "Accessible essays blending finance, history, and human behavior to reveal how emotions, bias, luck, and time shape financial decisions; practical wisdom encouraging humility, patience, and long-term thinking for sustained wealth"
   },
   {
     "title": "Dune",
     "author": "Frank Herbert",
     "genre": "Science Fiction",
     "year_published": 1965,
-    "summary": "Epic science fiction saga of political intrigue, ecological struggle, and messianic destiny on Arrakis; complex characters vie for control of spice, exploring power, religion, and survival across vast desert landscapes"
   },
   {
     "title": "Midnight's Children",
     "author": "Salman Rushdie",
     "genre": "Magic Realism",
     "year_published": 1981,
-    "summary": "Magical realist masterpiece following Saleem Sinai, born at India's independence, whose life intertwines with the nation's fate; memory, myth, politics, and identity collide in exuberant, inventive narrative voice and satire"
   },
   {
     "title": "The Silent Patient",
     "author": "Alex Michaelides",
     "genre": "Thriller",
     "year_published": 2019,
-    "summary": "Psychological thriller about a woman who stops speaking after a violent crime and the psychotherapist obsessed with uncovering her motive; twists, unreliable narrators, and moral ambiguity drive tense revelations shock"
   },
   {
     "title": "Sapiens",
     "author": "Yuval Noah Harari",
     "genre": "Non-Fiction",
     "year_published": 2011,
-    "summary": "Sweeping history tracing humanity's evolution from foraging bands to global civilization, examining cognitive revolutions, agriculture, empire, religion, capitalism, and scientific progress with provocative insights about Collective myths and future trajectories"
   },
   {
     "title": "Think and Grow Rich",
     "author": "Napoleon Hill",
     "genre": "Success",
     "year_published": 1937,
-    "summary": "Classic self-help exploring desire, faith, and persistence as drivers of wealth; distills principles from successful figures into practical mindsets, goal-setting, and disciplined action for achievement and personal fulfillment over time"
   }
+]
+
+
+[
+  { "title": "Sapiens", "author": "Yuval Noah Harari", "genre": "Non-Fiction", "year_published": 2011 },
+  { "title": "Educated", "author": "Tara Westover", "genre": "Non-Fiction", "year_published": 2018 },
+  { "title": "The Immortal Life of Henrietta Lacks", "author": "Rebecca Skloot", "genre": "Non-Fiction", "year_published": 2010 },
+  { "title": "Becoming", "author": "Michelle Obama", "genre": "Non-Fiction", "year_published": 2018 },
+  { "title": "Thinking, Fast and Slow", "author": "Daniel Kahneman", "genre": "Non-Fiction", "year_published": 2011 },
+
+  { "title": "Dune", "author": "Frank Herbert", "genre": "Science Fiction", "year_published": 1965 },
+  { "title": "Project Hail Mary", "author": "Andy Weir", "genre": "Science Fiction", "year_published": 2021 },
+  { "title": "Neuromancer", "author": "William Gibson", "genre": "Science Fiction", "year_published": 1984 },
+  { "title": "The Martian", "author": "Andy Weir", "genre": "Science Fiction", "year_published": 2011 },
+  { "title": "Dark Matter", "author": "Blake Crouch", "genre": "Science Fiction", "year_published": 2016 },
+
+  { "title": "The Silent Patient", "author": "Alex Michaelides", "genre": "Mystery", "year_published": 2019 },
+  { "title": "Gone Girl", "author": "Gillian Flynn", "genre": "Mystery", "year_published": 2012 },
+  { "title": "The Girl with the Dragon Tattoo", "author": "Stieg Larsson", "genre": "Mystery", "year_published": 2005 },
+  { "title": "The Guest List", "author": "Lucy Foley", "genre": "Mystery", "year_published": 2020 },
+  { "title": "Big Little Lies", "author": "Liane Moriarty", "genre": "Mystery", "year_published": 2014 },
+
+  { "title": "Atomic Habits", "author": "James Clear", "genre": "Self-Help", "year_published": 2018 },
+  { "title": "The Alchemist", "author": "Paulo Coelho", "genre": "Self-Help", "year_published": 1988 },
+  { "title": "The 5 AM Club", "author": "Robin Sharma", "genre": "Self-Help", "year_published": 2018 },
+  { "title": "Deep Work", "author": "Cal Newport", "genre": "Self-Help", "year_published": 2016 },
+  { "title": "Can't Hurt Me", "author": "David Goggins", "genre": "Self-Help", "year_published": 2018 }
 ]
