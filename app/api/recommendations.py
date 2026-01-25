@@ -25,7 +25,7 @@ async def get_recommendations(
 ):
     # # Build cache key (user-specific + input)
     cache_key = f"recommendations:{current_user.id}:{user_input}"
-
+    
     #  Try Redis cache
     cached = await redis.get(cache_key)
     if cached:
@@ -33,6 +33,11 @@ async def get_recommendations(
             "source": "cache",
             "recommendations": json.loads(cached),
         }
+    
+    # Check if any books exist in the database before proceeding
+    book_count = await db.scalar(select(models.Book).count())
+    if not book_count:
+        return {"recommendations": [], "message": "No books available in the database."}
     
     # Parse intent using LLM
     intent = parse_user_intent(user_input)
@@ -134,6 +139,7 @@ async def get_recommendations(
         "recommendations": scored,
     }
 
+    # Store in Redis (TTL = 10 minutes)
     await redis.set(
         cache_key,
         json.dumps(recommendations),
@@ -141,21 +147,4 @@ async def get_recommendations(
     )
 
     return recommendations
-
-
-    ###########################
-    
-
-
-    # 3. Store in Redis (TTL = 10 minutes)
-    await redis.set(
-        cache_key,
-        json.dumps(recommendations),
-        ex=600,
-    )
-
-    return {
-        "source": "db",
-        "recommendations": recommendations,
-    }
 
