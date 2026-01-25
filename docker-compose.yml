@@ -30,6 +30,20 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
 
+  weaviate:
+    image: semitechnologies/weaviate:1.24.4
+    container_name: book_weaviate
+    ports:
+      - "8080:8080"
+    environment:
+      QUERY_DEFAULTS_LIMIT: 25
+      AUTHENTICATION_ANONYMOUS_ACCESS_ENABLED: "true"
+      PERSISTENCE_DATA_PATH: "/var/lib/weaviate"
+      DEFAULT_VECTORIZER_MODULE: "none"   # we generate embeddings ourselves
+      CLUSTER_HOSTNAME: "node1"
+    volumes:
+      - weaviate_data:/var/lib/weaviate
+
   redis:
     image: redis:7
     container_name: book_redis
@@ -39,3 +53,4 @@ services:
       
 volumes:
   postgres_data:
+  weaviate_data:

@@ -27,7 +27,8 @@ def get_llm_service():
 )
 async def generate_summary(
     book_id: int = Body(..., embed=True),
-    db: AsyncSession = Depends(get_db)
+    db: AsyncSession = Depends(get_db),
+    current_user=Depends(get_current_user)
 ):
     result = await db.execute(select(models.Book).where(models.Book.id == book_id))
     book = result.scalar_one_or_none()
@@ -45,6 +46,7 @@ async def generate_summary(
 async def get_book_summary(
     book_id: int,
     db: AsyncSession = Depends(get_db),
+    current_user=Depends(get_current_user)
 ):
     result = await db.execute(select(models.Book).where(models.Book.id == book_id))
     book = result.scalar_one_or_none()
@@ -61,7 +63,6 @@ async def get_book_summary(
     avg_rating = round(float(avg_rating), 2) if avg_rating else None
 
     review_texts = "\n".join([f"- {r.review_text} (rating: {r.rating})" for r in reviews])
-    print("Review Texts:", review_texts)
     prompt = f"""
         Book Title: {book.title}
         Author: {book.author}

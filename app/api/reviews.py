@@ -1,6 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException, status, Response
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
+from app.vector.upsert import upsert_embedding_for_book
 
 from app.db.base import get_db
 from app.db import models
@@ -57,6 +58,8 @@ async def add_review(
     db.add(db_review)
     await db.commit()
     await db.refresh(db_review)
+
+    await upsert_embedding_for_book(book_id, db)
 
     return db_review
 

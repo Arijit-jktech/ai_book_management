@@ -1,6 +1,8 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
+from app.vector.upsert import upsert_embedding_for_book
+from app.vector.delete import delete_embedding_for_book
 
 from app.db.base import get_db
 from app.db import models
@@ -44,23 +46,26 @@ async def create_book(
     db.add(db_book)
     await db.commit()
     await db.refresh(db_book)
+    await upsert_embedding_for_book(db_book.id, db)
 
     return db_book
 
 # Get all books
-@router.get("", response_model=list[BookRead])
+@router.get("", response_model=list[BookRead], status_code=status.HTTP_200_OK)
 async def get_books(
     db: AsyncSession = Depends(get_db),
+    current_user=Depends(get_current_user),
 ):
     result = await db.execute(select(models.Book))
     books = result.scalars().all()
     return books
 
 # Get book by ID
-@router.get("/{book_id}", response_model=BookRead)
+@router.get("/{book_id}", response_model=BookRead, status_code=status.HTTP_200_OK)
 async def get_book(
     book_id: int,
     db: AsyncSession = Depends(get_db),
+    current_user=Depends(get_current_user),
 ):
     result = await db.execute(
         select(models.Book).where(models.Book.id == book_id)
@@ -75,7 +80,7 @@ async def get_book(
     return book
 
 #update book by ID
-@router.put("/{book_id}", response_model=BookRead)
+@router.put("/{book_id}", response_model=BookRead, status_code=status.HTTP_200_OK)
 async def update_book(
     book_id: int,
     book_update: BookUpdate,
@@ -113,6 +118,7 @@ async def update_book(
     await db.commit()
     await db.refresh(db_book)
 
+    await upsert_embedding_for_book(db_book.id, db)
     return db_book
 
 # Delete book by ID
@@ -139,6 +145,6 @@ async def delete_book(
 
     await db.delete(db_book)
     await db.commit()
-
+    delete_embedding_for_book(book_id)
     return None
 

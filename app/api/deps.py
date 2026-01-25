@@ -8,7 +8,7 @@ from app.core.config import settings
 from app.db.base import get_db
 from app.db import models
 
-security = HTTPBearer()  # 👈 simple Bearer auth
+security = HTTPBearer()  
 
 async def get_current_user(
     credentials: HTTPAuthorizationCredentials = Depends(security),

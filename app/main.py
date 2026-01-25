@@ -16,6 +16,15 @@ from app.api.recommendations import router as recommendations_router
 async def lifespan(app: FastAPI):
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
+    # Create Weaviate schema (only once)
+    # from app.vector.schema import create_schema
+    # create_schema()
+
+    # import weaviate
+    # client = weaviate.Client("http://weaviate:8080")
+    # client.schema.delete_class("BookEmbedding") ## to delete existing schema
+
+
     yield
 
 app = FastAPI(title=settings.PROJECT_NAME, lifespan=lifespan)
