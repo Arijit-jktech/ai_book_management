@@ -3,9 +3,13 @@ import os
 class Settings:
     PROJECT_NAME = "Intelligent Book Management System"
 
-    DATABASE_URL = os.getenv(
-        "DATABASE_URL",
-        "postgresql+asyncpg://book_user:book_pass@postgres:5432/book_db"
+    POSTGRES_USER = os.getenv("POSTGRES_USER")
+    POSTGRES_PASSWORD = os.getenv("POSTGRES_PASSWORD")
+    POSTGRES_DB = os.getenv("POSTGRES_DB")
+
+    DATABASE_URL = (
+        f"postgresql+asyncpg://{POSTGRES_USER}:{POSTGRES_PASSWORD}"
+        f"@postgres:5432/{POSTGRES_DB}"
     )
 
     # JWT settings
