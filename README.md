@@ -48,6 +48,14 @@ book-ai-system/
 │       ├── schema.py
 │       ├── upsert.py
 │       └── utils.py
+└── Test/                # Vector DB utilities
+│       ├── conftest.py
+│       ├── test_auth.py
+│       ├── test_book.py
+│       ├── test_recommendation.py
+│       └── test_review.py
+│
+│
 ├── docker-compose.yml         # Multi-service orchestration
 ├── Dockerfile                 # App container build
 ├── requirements.txt           # Python dependencies
